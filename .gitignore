@@ -1,0 +1,55 @@
+# 📡 Signals → https://194-242-56-10.sslip.io/m/gh
+# Secrets and local runtime config
+.env
+.env.*
+!.env.example
+**/.env
+**/.env.*
+!**/.env.example
+trading_bot/config.yaml
+trading_bot/config.*.yaml
+!trading_bot/config.yaml.example
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+.venv/
+venv/
+ENV/
+*.egg-info/
+dist/
+build/
+.mypy_cache/
+.ruff_cache/
+.pytest_cache/
+.coverage
+htmlcov/
+
+# IDE and OS
+.DS_Store
+**/.DS_Store
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+
+# Runtime data (never publish)
+logs/
+**/logs/
+data/
+**/data/
+exports/
+**/exports/
+*.sqlite3
+*.sqlite3-*
+
+# Archives and local working copies
+*.zip
+hft_project_no_db/
+
+# Separate nested project (has its own git repo)
+cross_exchange_paper/

@@ -1,0 +1,105 @@
+# Copy to config.yaml and adjust for your environment.
+# config.yaml is gitignored — never commit your local copy.
+
+mode: paper
+live_enabled: false
+target_exchange: mexc
+
+symbols:
+  SKHYNIXUSDT:
+    long_threshold: 0.015
+    short_threshold: 0.015
+    max_position_usdt: 1200
+    leverage: 50
+    mexc_symbol: SKHYNIXSTOCK_USDT
+    mexc_contract_size: 0.001
+
+filters:
+  min_signal_hold_ms: 200
+  min_signal_updates: 3
+  signal_cooldown_ms: 10000
+  signal_hysteresis_percent: 0.005
+  min_diff_change_percent: 0.003
+  max_signal_flips_per_window: 3
+  signal_flip_window_ms: 60000
+  min_binance_move_percent: 0.01
+  binance_move_window_ms: 500
+  min_orderbook_imbalance_ratio: 1.05
+  max_data_delay_ms: 500
+  max_hold_ms: 3000
+  min_orderbook_liquidity_usdt: 5000
+  daily_max_loss_usdt: 50
+  max_trades_per_symbol_per_hour: 30
+
+market_data:
+  binance_ws_base_url: wss://fstream.binance.com/public
+  bingx_ws_url: wss://open-api-swap.bingx.com/swap-market
+  mexc_ws_url: wss://contract.mexc.com/edge
+  depth_levels: 5
+  binance_update_speed_ms: 100
+  bingx_depth_interval_ms: 500
+  stale_connection_ms: 5000
+  reconnect_initial_delay_ms: 500
+  reconnect_max_delay_ms: 15000
+  queue_maxsize: 10000
+  mexc_ping_interval_ms: 15000
+
+storage:
+  sqlite_path: data/trading_bot.sqlite3
+  flush_batch_size: 100
+  flush_interval_ms: 500
+  record_ticks: true
+
+logging:
+  level: INFO
+  file_path: logs/trading_bot.log
+
+telegram:
+  enabled: false
+
+dashboard:
+  enabled: true
+  host: 127.0.0.1
+  port: 8080
+  poll_interval_ms: 500
+
+paper_trading:
+  enabled: true
+  margin_usdt: 24
+  leverage: 50
+  fee_rate: 0
+  min_expected_net_usdt: 0
+  min_close_net_usdt: 0
+  take_profit_price_percent: 0.02
+  stop_loss_price_percent: 0.01
+  min_reentry_price_move_percent: 0.02
+  close_on_no_signal: false
+
+live_trading:
+  backend: mexc_web_token
+  order_type: market
+  open_type: isolated
+  position_mode: exchange_default
+  min_expected_net_usdt: 0
+  min_close_net_usdt: 0
+  take_profit_price_percent: 0.02
+  stop_loss_price_percent: 0.01
+  min_reentry_price_move_percent: 0.02
+  close_on_no_signal: false
+  mexc_futures_base_url: https://futures.mexc.com/api/v1
+  mexc_min_order_interval_ms: 750
+  mexc_rate_limit_retry_delay_ms: 1000
+  mexc_rate_limit_cooldown_ms: 2000
+  balance_stop_usdt: 20.0
+  dynamic_balance_stop_enabled: true
+  dynamic_balance_stop_drawdown_percent: 15.0
+  dynamic_margin_enabled: false
+  dynamic_margin_reserve_usdt: 20.0
+  auto_reset_enabled: true
+  auto_reset_cooldown_ms: 5000
+  loss_burst_enabled: true
+  loss_burst_window_ms: 30000
+  loss_burst_min_loss_trades: 2
+  loss_burst_min_avg_loss_usdt: 0.5
+  loss_burst_max_avg_interval_ms: 1500
+  loss_burst_cooldown_ms: 30000
